@@ -171,13 +171,13 @@ export default function Editor({
                             <RowView style={{marginHorizontal: 16, marginVertical: -8}}>
                               <View>
                                 <SubText style={{alignSelf: "left"}}>
-                                  <Icon name="emoticon-happy-outline" size={26}/>
+                                  <Icon name="emoticon-sad-outline" size={26}/>
                                 </SubText>
                               </View>
                               <View style={{flex:1}}></View>
                               <View>
                                 <SubText style={{ alignSelf: "right"}}>
-                                  <Icon name="emoticon-sad-outline" size={26}/>
+                                  <Icon name="emoticon-happy-outline" size={26}/>
                                 </SubText>
                             </View>
                           </RowView>
