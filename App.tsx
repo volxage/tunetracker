@@ -45,7 +45,6 @@ import PlaylistViewer from './components/PlaylistViewer.tsx';
 import {translateAttrFromStandardTune} from './DraftReducers/utils/translate.ts';
 import Register from './components/Register.tsx';
 import ProfileMenu from './components/ProfileMenu.tsx';
-import SplashScreen from 'react-native-splash-screen';
 import {ThemeProvider, useTheme} from 'styled-components';
 import {light, dark} from './Themes.tsx';
 import {BgView, SafeBgView} from './Style.tsx';

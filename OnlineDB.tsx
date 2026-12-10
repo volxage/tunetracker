@@ -5,7 +5,7 @@ import http from "./http-to-server.ts"
 import {Platform} from "react-native";
 import {GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes, User} from '@react-native-google-signin/google-signin';
 import {AxiosError, AxiosResponse, isAxiosError} from "axios";
-import appleAuth from "@invertase/react-native-apple-authentication";
+//import appleAuth from "@invertase/react-native-apple-authentication";
 let standards: standard[] = [];
 let composers: standard_composer[] = [];
 let status = Status.Waiting
