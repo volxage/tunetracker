@@ -21,7 +21,7 @@ import {
 } from '../Style.tsx'
 import itemSort from '../itemSort.tsx'
 import { Picker } from '@react-native-picker/picker';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import OnlineDB from '../OnlineDB.tsx';
 import {Button} from '../simple_components/Button.tsx';
 
@@ -424,7 +424,7 @@ function TuneListHeader({
           iconName='plus'
         />
               <DeleteButton style={{flex: 1}} onPress={() => {navigation.goBack();}}>
-          <ButtonText><Icon name="arrow-left-bold" size={30}/></ButtonText>
+          <ButtonText><Icon name="arrow-left" size={30}/></ButtonText>
         </DeleteButton>
     </View>
     }

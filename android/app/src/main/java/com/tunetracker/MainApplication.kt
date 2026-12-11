@@ -1,4 +1,4 @@
-package com.anonymous.tunetracker
+package com.tunetracker
 
 import android.app.Application
 import android.content.res.Configuration

@@ -106,7 +106,7 @@ function App(): React.JSX.Element {
   const [dbState, dbDispatch] = useReducer(OnlineDB.reducer, {composers: [] as standard_composer[], standards: [] as standard[], status: Status.Failed, googleUser: undefined, appleUser: undefined, email: undefined});
   const [theme, setTheme] = useState(dark);
   useEffect(() => {
-    SplashScreen.hide();
+    //SplashScreen.hide();
   }, [])
   return(
     <ThemeProvider theme={theme}>

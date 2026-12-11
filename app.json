@@ -1,9 +1,9 @@
 {
   "name": "tunetracker",
   "android": {
-    "package": "com.anonymous.tunetracker"
+    "package": "com.tunetracker"
   },
   "ios": {
-    "bundleIdentifier": "com.anonymous.tunetracker"
+    "bundleIdentifier": "com.tunetracker"
   }
 }

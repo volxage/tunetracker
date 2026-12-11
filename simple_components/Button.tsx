@@ -1,4 +1,4 @@
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import {ButtonText, RowView, ThemedButton} from "../Style";
 import {StyleProp, TextStyle, View, ViewStyle} from "react-native";
 

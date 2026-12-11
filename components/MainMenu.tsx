@@ -33,11 +33,16 @@ export default function MainMenu({ }:{ }){
       action: () => {navigation.navigate("PlaylistViewer")}
     },
     {
-      //TODO: Find better icon than "book-music"
-      iconName: "book-music",
-      text: "Setlist Builder",
-      action: () => {navigation.navigate("SetlistBuilder")}
+      iconName: "music-note-plus",
+      text: "Add Tunes",
+      action: () => {navigation.navigate("Importer")}
     },
+  //{
+  //  //TODO: Find better icon than "book-music"
+  //  iconName: "book-music",
+  //  text: "Setlist Builder",
+  //  action: () => {navigation.navigate("SetlistBuilder")}
+  //},
     {
       iconName: "account",
       text: "Profile",

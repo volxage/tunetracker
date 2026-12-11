@@ -18,4 +18,4 @@ if(Platform.OS === "android"){
     webClientId: webSigningCert,
   })
 }
-AppRegistry.registerComponent(appName, () => App);
+AppRegistry.registerComponent("main", () => App);
