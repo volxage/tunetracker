@@ -1,6 +1,6 @@
 import {View} from "react-native";
 import {ButtonText, DeleteButton, RowView, SafeBgView, SMarginView, SubBoldText, SubDimText, SubText, Text, Title} from "../../Style";
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import {Button} from "../../simple_components/Button";
 import {useNavigation} from "@react-navigation/native";
 import {act, useContext, useEffect, useReducer, useState} from "react";

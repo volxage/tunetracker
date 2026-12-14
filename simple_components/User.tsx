@@ -1,7 +1,7 @@
 import {View} from "react-native";
 import {RowView, SubText, Text} from "../Style";
 import { user_t } from "../types"
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import {useTheme} from "styled-components";
 
 

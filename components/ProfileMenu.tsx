@@ -1,6 +1,6 @@
 import {FlatList, TouchableHighlight, View} from "react-native";
 import {ButtonText, DeleteButton, SMarginView, SafeBgView, SubText, Text, Title} from "../Style";
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import {useNavigation} from "@react-navigation/native";
 import {useContext, useEffect, useState} from "react";
 import http from "../http-to-server";

@@ -47,9 +47,6 @@ function SettingsUnwrapped({
         <View style={{alignSelf: "center"}}>
           <Title>Settings</Title>
         </View>
-        <Button text='Tutorial'
-          onPress={() => {navigation.navigate("TempTutorial")}}
-        />
         <Button text='Toggle Light mode / Dark mode' onPress={() => {toggleTheme()}}/>
         <DeleteButton onPress={() => {navigation.navigate("AccountDeletion")}}>
           <ButtonText>DELETE ACCOUNT</ButtonText>

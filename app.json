@@ -5,5 +5,9 @@
   },
   "ios": {
     "bundleIdentifier": "com.tunetracker"
-  }
+  },
+  "plugins": [
+    "expo-font",
+    "expo-splash-screen"
+  ]
 }

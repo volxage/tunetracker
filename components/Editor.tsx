@@ -35,7 +35,7 @@ import tuneDraftReducer from '../DraftReducers/TuneDraftReducer.ts';
 import {useNavigation} from '@react-navigation/native';
 import { Button } from '../simple_components/Button.tsx';
 import Slider from '@react-native-community/slider';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import {useTheme} from 'styled-components';
 import SimilarItemPrompt from './connection-management/SimilarItemPrompt.tsx';
 import ConfirmConectionPrompt from './connection-management/ConfirmConnectionPrompt.tsx';
@@ -124,7 +124,7 @@ export default function Editor({
                         !advancedSelected &&
                           <View>
                             <SMarginView style={{paddingVertical: 16, paddingBottom: 32}}>
-                              <Title>{state.currentDraft.title}</Title>
+                            <Title>{state.currentDraft.queued && <Icon name="bell-alert" size={26}/>} {state.currentDraft.title}</Title>
                               {
                                 state.currentDraft.alternativeTitle &&
                                   <SubDimText style={{textAlign: "center"}}>AKA: <SubText>{state.currentDraft.alternativeTitle}</SubText></SubDimText>

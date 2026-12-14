@@ -1,13 +1,8 @@
 import {
-  TextInput,
-  DeleteButton,
-  ButtonText,
   Title,
   Text,
   SubText,
-  SMarginView
 } from '../../Style.tsx'
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
 import React, {useEffect, useState} from 'react';
 import {
   FlatList,

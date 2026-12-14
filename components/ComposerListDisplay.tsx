@@ -18,7 +18,7 @@ import {
   BgView,
   SafeBgView,
 } from '../Style.tsx'
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import Fuse from 'fuse.js';
 import {Button} from '../simple_components/Button.tsx'
 

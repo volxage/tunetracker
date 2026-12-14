@@ -535,7 +535,7 @@ function SessionTuneRender({
               {
                 <View>
                   <RowView>
-                    <Button text="I'd rather not." style={{flex:1, borderColor: theme.pending}}
+                    <Button text="I'd rather not." style={{flex:1, backgroundColor: theme.pending}}
                       onPress={function(){
                         ss?.addTune(tune, 50);
                       }}
@@ -546,7 +546,7 @@ function SessionTuneRender({
                       }}
                     />
                   </RowView>
-                  <Button text="I don't know this tune" style={{flex:1, borderColor: theme.delete}}
+                  <Button text="I don't know this tune" style={{flex:1, backgroundColor: theme.delete}}
                     onPress={function(){
                       ss?.addTune(tune, 0);
                     }}

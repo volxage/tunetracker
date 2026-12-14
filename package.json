@@ -10,6 +10,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@expo-google-fonts/xmind": "^0.4.0",
     "@expo/vector-icons": "^15.0.2",
     "@invertase/react-native-apple-authentication": "^2.5.1",
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -26,6 +27,8 @@
     "expo": "^57.0.34",
     "expo-constants": "~57.0.18",
     "expo-dev-client": "~57.0.22",
+    "expo-font": "~57.0.4",
+    "expo-splash-screen": "~57.0.12",
     "fuse.js": "^7.1.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
@@ -34,7 +37,6 @@
     "react-native-get-random-values": "~1.11.0",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
-    "react-native-vector-icons": "^10.3.0",
     "react-native-web": "^0.21.2",
     "realm": "^20.2.0",
     "styled-components": "^6.3.11"

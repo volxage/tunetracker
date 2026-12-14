@@ -305,17 +305,17 @@ function TuneListHeader({
         <Picker
           selectedValue={selectedPlaylist}
           onValueChange={(value) => headerInputStates.setSelectedPlaylist(value)}
-          itemStyle={{color: theme.text}}
+          itemStyle={{color: theme.text, fontFamily: theme.fonts.light}}
         >
           {
             allPlaylists.map(playlist => 
               <Picker.Item label={playlist.title} value={playlist.title} key={playlist.id.toString()}
-                style={{color: theme.text, backgroundColor: theme.panelBg, fontSize: 20, fontWeight: 200}}
+                style={{color: theme.text, backgroundColor: theme.panelBg, fontSize: 20, fontFamily: theme.fonts.light}}
               />
             )
           }
           <Picker.Item label="No playlist" value={playlist_enum.AllTunes}
-            style={{color: theme.text, backgroundColor: theme.panelBg, fontSize: 20, fontWeight: 200}}
+            style={{color: theme.text, backgroundColor: theme.panelBg, fontSize: 20, fontFamily: theme.fonts.light}}
           />
         </Picker>
         </View>
@@ -325,12 +325,12 @@ function TuneListHeader({
           selectedValue={selectedAttr}
           onValueChange={(value) => {headerInputStates.setSelectedAttr(value)}}
           numberOfLines={2}
-          itemStyle={{color: theme.text}}
+          itemStyle={{color: theme.text, fontFamily: theme.fonts.light}}
         >
         {
           selectedAttrItems.map(val => 
           <Picker.Item label={val.label} value={val.value} key={val.value}
-            style={{color: theme.text, backgroundColor: theme.panelBg, fontSize: 20, fontWeight: 200}}
+            style={{color: theme.text, backgroundColor: theme.panelBg, fontSize: 20, fontFamily: theme.fonts.light}}
           />
           )
         }
@@ -344,8 +344,12 @@ function TuneListHeader({
           placeholder={"Search"}
           placeholderTextColor={theme.text}
           onChangeText={(text) => {headerInputStates.setSearch(text)}}
+          style={{fontFamily: theme.fonts.light}}
         />
       </View>
+      {
+        /*
+         * Deprecated as too confusing and not useful
       <Button
         style={{
           flex:1,
@@ -385,12 +389,14 @@ function TuneListHeader({
         }}
         iconName='script-text'
       />
+         */
+      }
     </View>
     <View style={{flexDirection: "row", flex: 3}}>
       <Button
         style={{
           flex:1,
-            borderColor: !headerInputStates.confidenceVisible
+            backgroundColor: !headerInputStates.confidenceVisible
             ? "darkgreen"
             : "darkred",
         }}
@@ -402,14 +408,14 @@ function TuneListHeader({
       <Button
         style={{
           flex:1,
-            borderColor: !headerInputStates.listReversed
+            backgroundColor: !headerInputStates.listReversed
             ? "darkgreen"
             : "darkred",
         }}
         onPress={() => {
           headerInputStates.setListReversed(!headerInputStates.listReversed)
         }}
-        iconName='menu-swap'
+        iconName={headerInputStates.listReversed ? "sort-descending" : "sort-ascending"}
       />
       {
         headerInputStates.allowNewTune &&

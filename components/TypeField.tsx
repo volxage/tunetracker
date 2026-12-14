@@ -4,16 +4,14 @@ import {
   DeleteButton,
   ButtonText,
   Title,
-  Text,
   SubText,
   BgView,
   SMarginView,
-  SubDimText,
   RowView
 } from '../Style.tsx'
 import { Button } from '../simple_components/Button.tsx';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
-import React, {useEffect, useState} from 'react';
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
+import {useEffect, useState} from 'react';
 import Slider from '@react-native-community/slider';
 import {
   FlatList,
@@ -21,13 +19,10 @@ import {
   View,
 } from 'react-native';
 import { composer, keyMap, playlist, prettyKeyMap, tune_draft, tune_draft_extras } from '../types.ts';
-import DbConnection from './typefields/DbConnection.tsx';
 import ComposerField from './typefields/ComposerField.tsx';
 import Composer from '../model/Composer.ts';
 import Playlist from '../model/Playlist.ts';
-import {useQuery, useRealm} from '@realm/react';
-import {BSON, List} from 'realm';
-import { Picker } from '@react-native-picker/picker';
+import {List} from 'realm';
 import DateField from './typefields/DateField.tsx';
 import DbDrafts from './typefields/DbDrafts.tsx';
 import {useTheme} from 'styled-components';
@@ -181,18 +176,18 @@ function TypeField({
       [4, theme.on],
     ]);
     const items1 = arr1.map((conf, i) => {return(
-      <Button key={i} text={prettyKeyMap.get(i)} style={{borderColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
+      <Button key={i} text={prettyKeyMap.get(i)} style={{backgroundColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
         setKeyEditing(i);
       }}/>
     )});
     const items2 = arr2.map((conf, i) => {return(
-      <Button key={i + 4} text={prettyKeyMap.get(i + 4)} style={{borderColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
+      <Button key={i + 4} text={prettyKeyMap.get(i + 4)} style={{backgroundColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
         //+ 6 to offset the array slice from earlier
         setKeyEditing(i + 4);
       }}/>
     )})
     const items3 = arr3.map((conf, i) => {return(
-      <Button key={i + 8} text={prettyKeyMap.get(i + 8)} style={{borderColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
+      <Button key={i + 8} text={prettyKeyMap.get(i + 8)} style={{backgroundColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
         //+ 6 to offset the array slice from earlier
         setKeyEditing(i + 8);
       }}/>
@@ -219,14 +214,29 @@ function TypeField({
           <View style={{flexDirection: "row"}}>
           {
             Array.from(colorConfMap.entries()).map(([i, color]) => 
-              <Button key={i} text={prettyKeyMap.get(keyEditing)} style={{borderColor: color, flex:1}} onPress={() => {
-                //Replace array with new array where currently editing key is replaced by the selected confidence
-                handleSetCurrentItem(attrKey, arr.map((val, arrIndex) => arrIndex === keyEditing ? i : val));
-                setKeyEditing(-1);
-              }}/>
+              <View style={{flex: 1}}>
+                <Button key={i} text={prettyKeyMap.get(keyEditing)} style={{backgroundColor: color, flex:1}} onPress={() => {
+                  //Replace array with new array where currently editing key is replaced by the selected confidence
+                  handleSetCurrentItem(attrKey, arr.map((val, arrIndex) => arrIndex === keyEditing ? i : val));
+                  setKeyEditing(-1);
+                }}/>
+              </View>
             )
           }
           </View>
+          <RowView style={{marginHorizontal: 16}}>
+            <View>
+              <SubText style={{alignSelf: "left"}}>
+              <Icon name="emoticon-sad-outline" size={26}/>
+              </SubText>
+              </View>
+              <View style={{flex:1}}></View>
+              <View>
+                <SubText style={{ alignSelf: "right"}}>
+                <Icon name="emoticon-happy-outline" size={26}/>
+                </SubText>
+                </View>
+                </RowView>
         </View>
     )
     }
@@ -266,10 +276,10 @@ function TypeField({
       }
         {keyButtons}
         <View style={{flexDirection: "row"}}>
-          <Button style={{flex:1, borderColor: quality==="Major" ? theme.on : theme.detailText}} text="Major" onPress={() => {
+          <Button style={{flex:1, backgroundColor: quality==="Major" ? theme.on : theme.detailText}} text="Major" onPress={() => {
             handleSetCurrentItem(attrKey, key.concat(" ", "Major"));
           }}/>
-          <Button style={{flex:1, borderColor: quality==="Minor" ? theme.on : theme.detailText}} text="Minor" onPress={() => {
+          <Button style={{flex:1, backgroundColor: quality==="Minor" ? theme.on : theme.detailText}} text="Minor" onPress={() => {
             handleSetCurrentItem(attrKey, key.concat(" ", "Minor"));
           }}/>
         </View>

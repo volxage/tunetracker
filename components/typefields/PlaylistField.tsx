@@ -3,7 +3,7 @@ import {SMarginView, Title, Text, DeleteButton, ButtonText, SubText, TextInput} 
 import Playlist from "../../model/Playlist";
 import {playlist} from "../../types";
 import { Button } from "../../simple_components/Button";
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import {useTheme} from "styled-components";
 import {useQuery, useRealm} from "@realm/react";
 import {useContext, useState} from "react";

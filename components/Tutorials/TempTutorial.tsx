@@ -1,9 +1,7 @@
 // Copyright 2024 Jonathan Hilliard
 
-import TuneListDisplay from "../TuneListDisplay";
 import {ButtonText, DeleteButton, RowView, SafeBgView, SubBoldText, SubText, Text} from "../../Style";
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
-import {Button} from "../../simple_components/Button";
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import {useNavigation} from "@react-navigation/native";
 import {ScrollView} from "react-native";
 

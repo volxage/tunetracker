@@ -2,7 +2,7 @@
 
 import TuneListDisplay from "../TuneListDisplay";
 import {ButtonText, DeleteButton, RowView, SafeBgView, SubText, Text} from "../../Style";
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import {Button} from "../../simple_components/Button";
 import {useNavigation} from "@react-navigation/native";
 

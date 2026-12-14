@@ -24,7 +24,7 @@ import itemSort from '../itemSort.tsx'
 import {Picker} from '@react-native-picker/picker';
 import Fuse, {FuseResult} from 'fuse.js';
 import OnlineDB from '../OnlineDB.tsx';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 
 const standardTuneAttrs = new Map<string, string>([
   ["title", "Title"],
@@ -330,11 +330,11 @@ function ImporterHeader({
         }}
         style={{
           flex: 1,
-            borderColor: !listReversed
+            backgroundColor: !listReversed
             ? "darkgreen"
             : "darkred",
         }}
-        iconName='menu-swap'
+        iconName={listReversed ? "sort-descending" : "sort-ascending"}
       />
     </View>
     <SubText>If you already saved/connected to the {importingComposers ? "composer" : "tune"} you're searching for, it won't be available here.</SubText>
@@ -359,7 +359,7 @@ function ImporterHeader({
               <SubText>This search doesn't seem to match well with any {importingComposers ? "composer" : "tune"} from our database. You can submit your draft below. After it is reviewed and accepted, it will be added to the database for everyone to use!</SubText>
               <ResponseBox result={submissionResult} isError={errorPresent}/>
               <Button
-                style={{borderColor: (submissionResult !== "") ? "#444" : "cadetblue"}}
+                style={{backgroundColor: (submissionResult !== "") ? "#444" : "cadetblue"}}
                 onPress={() => {
                   submit();
                   //TODO: Move tune conversion to OnlineDB here and in Compare.tsx
@@ -450,8 +450,11 @@ function ImporterHeader({
   }
     {
       !importingId && 
-      <View style={{flexDirection: "row"}}>
-        <Button text={selectMode ? "Importing many" : "Importing one"} onPress={() => {setSelectMode(!selectMode)}} style={{borderColor: !selectMode ? "darkgreen" : "darkred", flex:1}}/>
+      <View>
+        <RowView style={{padding:0, margin:0, gap:0, borderColor: "green", borderWidth: 1}}>
+          <Button style={{margin:0,flex:1, padding:0, borderTopRightRadius:0, borderBottomRightRadius:0, backgroundColor: !selectMode ? theme.on : theme.off}} text="Add One Tune" onPress={function(){setSelectMode(false)}}/>
+          <Button style={{margin:0, padding:0, flex:1, borderTopLeftRadius:0, borderBottomLeftRadius:0, backgroundColor: selectMode ? theme.on : theme.off}} text="Add Many Tunes" onPress={function(){setSelectMode(true)}}/>
+        </RowView>
         {
           selectMode &&
           <Button style={{flex:1}} text='Import selected' onPress={() => {

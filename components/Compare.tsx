@@ -23,7 +23,7 @@ import {
   View,
 } from 'react-native';
 
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import Tune from '../model/Tune.js';
 import dateDisplay from '../textconverters/dateDisplay.tsx';
 import OnlineDB from '../OnlineDB.tsx';

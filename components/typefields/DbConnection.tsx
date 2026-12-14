@@ -5,8 +5,7 @@ import {
   SMarginView,
   DeleteButton
 } from '../../Style.tsx'
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
-import React, {useContext, useState} from 'react';
+import {useContext, useState} from 'react';
 import {Status, composer, standard, standard_composer, tune_draft} from '../../types.ts';
 import {
   View,

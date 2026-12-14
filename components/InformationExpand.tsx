@@ -1,6 +1,5 @@
-import { FC, ReactNode, useState } from "react"
-import {ButtonText, SMarginView} from "../Style"
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import { FC, useState } from "react"
+import {SMarginView} from "../Style"
 import {View} from "react-native";
 import { Button } from "../simple_components/Button";
 import {useTheme} from "styled-components";

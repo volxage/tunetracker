@@ -22,17 +22,13 @@
 import React, {useContext, useEffect, useLayoutEffect, useReducer, useState} from 'react';
 import {NavigationContainer, useNavigation} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-
-
+import * as SplashScreen from 'expo-splash-screen';
 import TuneListDisplay from './components/TuneListDisplay.tsx';
 import Editor from './components/Editor.tsx';
 import Importer from './components/Importer.tsx';
 import {
-  SafeAreaView,
   View,
 } from 'react-native';
-
-
 import {standard, tune_draft, Status, standardDefaults, standard_composer} from './types.ts';
 import OnlineDB from './OnlineDB.tsx';
 import Settings from './components/Settings.tsx';
@@ -57,6 +53,26 @@ import Login from './components/Login.tsx';
 import httpToServer from './http-to-server.ts';
 import {Axios, AxiosError} from 'axios';
 
+//Fonts (sorry lol)
+import { useFonts } from '@expo-google-fonts/xmind/useFonts';
+import { Xmind_100Thin } from '@expo-google-fonts/xmind/100Thin';
+import { Xmind_200ExtraLight } from '@expo-google-fonts/xmind/200ExtraLight';
+import { Xmind_300Light } from '@expo-google-fonts/xmind/300Light';
+import { Xmind_400Regular } from '@expo-google-fonts/xmind/400Regular';
+import { Xmind_500Medium } from '@expo-google-fonts/xmind/500Medium';
+import { Xmind_600SemiBold } from '@expo-google-fonts/xmind/600SemiBold';
+import { Xmind_700Bold } from '@expo-google-fonts/xmind/700Bold';
+import { Xmind_800ExtraBold } from '@expo-google-fonts/xmind/800ExtraBold';
+import { Xmind_900Black } from '@expo-google-fonts/xmind/900Black';
+import { Xmind_100Thin_Italic } from '@expo-google-fonts/xmind/100Thin_Italic';
+import { Xmind_200ExtraLight_Italic } from '@expo-google-fonts/xmind/200ExtraLight_Italic';
+import { Xmind_300Light_Italic } from '@expo-google-fonts/xmind/300Light_Italic';
+import { Xmind_400Regular_Italic } from '@expo-google-fonts/xmind/400Regular_Italic';
+import { Xmind_500Medium_Italic } from '@expo-google-fonts/xmind/500Medium_Italic';
+import { Xmind_600SemiBold_Italic } from '@expo-google-fonts/xmind/600SemiBold_Italic';
+import { Xmind_700Bold_Italic } from '@expo-google-fonts/xmind/700Bold_Italic';
+import { Xmind_800ExtraBold_Italic } from '@expo-google-fonts/xmind/800ExtraBold_Italic';
+import { Xmind_900Black_Italic } from '@expo-google-fonts/xmind/900Black_Italic';
 
 const Stack = createNativeStackNavigator();
 
@@ -104,10 +120,41 @@ function migration(oldRealm: Realm, newRealm: Realm){
 }
 function App(): React.JSX.Element {
   const [dbState, dbDispatch] = useReducer(OnlineDB.reducer, {composers: [] as standard_composer[], standards: [] as standard[], status: Status.Failed, googleUser: undefined, appleUser: undefined, email: undefined});
+  // Keep the splash screen visible while fonts load
+  SplashScreen.preventAutoHideAsync();
   const [theme, setTheme] = useState(dark);
+  const [loaded, error] = useFonts({
+    Xmind_100Thin, 
+    Xmind_200ExtraLight, 
+    Xmind_300Light, 
+    Xmind_400Regular, 
+    Xmind_500Medium, 
+    Xmind_600SemiBold, 
+    Xmind_700Bold, 
+    Xmind_800ExtraBold, 
+    Xmind_900Black, 
+    Xmind_100Thin_Italic, 
+    Xmind_200ExtraLight_Italic, 
+    Xmind_300Light_Italic, 
+    Xmind_400Regular_Italic, 
+    Xmind_500Medium_Italic, 
+    Xmind_600SemiBold_Italic, 
+    Xmind_700Bold_Italic, 
+    Xmind_800ExtraBold_Italic, 
+    Xmind_900Black_Italic
+  });
   useEffect(() => {
+    if (loaded || error) {
+      SplashScreen.hideAsync();
+      if(error){
+        throw(error)
+      }
+    }
     //SplashScreen.hide();
   }, [])
+  if(!loaded && !error){
+    return null;
+  }
   return(
     <ThemeProvider theme={theme}>
       <OnlineDB.DbDispatchContext.Provider value={dbDispatch}>

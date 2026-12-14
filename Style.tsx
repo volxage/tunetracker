@@ -8,10 +8,9 @@ const minButtonSize = PixelRatio.getPixelSizeForLayoutSize(24);
 const fontScale = PixelRatio.getFontScale();
 export const ThemedButton = styled.Pressable`
   padding-vertical: 6px;
-  border-radius: 4px;
+  border-radius: 12px;
   elevation: 0;
-  border-width: 2px;
-  border-color: ${({ theme }) => theme.defaultButton};
+  background-color: ${({ theme }) => theme.defaultButton};
   margin: 4px;
   min-height: ${minButtonSize}px;
   min-length: ${minButtonSize}px;
@@ -19,11 +18,10 @@ export const ThemedButton = styled.Pressable`
 `
 export const DeleteButton = styled.Pressable`
   padding-vertical: 6px;
-  border-radius: 4px;
-  border-width: 2px;
+  border-radius: 12px;
   elevation: 0;
   font-size: 20px;
-  border-color: ${({ theme }) => theme.delete};
+  background-color: ${({ theme }) => theme.delete};
   margin: 4px;
   
   min-height: ${minButtonSize}px;
@@ -33,18 +31,20 @@ export const DeleteButton = styled.Pressable`
 export const Title = styled.Text`
   font-size: 30px;
   color: ${({ theme }) => theme.text};
-  font-weight: 400;
   text-align: center;
+  font-family: ${({ theme }) => theme.fonts?.regular ?? "XMind_400Regular"};
 `
+  //font-weight: 500;
 export const Text = styled.Text`
   font-size: 24px;
   color: ${({ theme }) => theme.text};
-  font-weight: 500;
+  font-family: ${({ theme }) => theme.fonts?.regular ?? "XMind_400Regular"};
 `;
 export const SubText = styled.Text`
   font-size: ${fontScale * 20}px;
   color: ${({ theme }) => theme.text};
-  font-weight: 200;
+  font-family: ${({ theme }) => theme.fonts?.thin ?? "XMind_200ExtraLight"};
+
 `;
 export const SubBoldText = styled.Text`
   font-size: ${fontScale * 20}px;
@@ -61,6 +61,7 @@ export const ButtonText = styled.Text`
   color: ${({ theme }) => theme.text};
   font-weight: 500;
   text-align: center;
+  font-family: ${({ theme }) => theme.fonts?.regular ?? "XMind_400Regular"};
 `
 export const TextInput = styled.TextInput`
   font-size: ${fontScale * 20}px;
@@ -69,6 +70,7 @@ export const TextInput = styled.TextInput`
   padding: 16px;
   min-height: ${minButtonSize}px;
   min-length: ${minButtonSize}px;
+  font-family: ${({ theme }) => theme.fonts?.regular ?? "XMind_400Regular"};
 `;
 export const BgView = styled.View`
   background-color: ${({ theme }) =>  theme.bg};

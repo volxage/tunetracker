@@ -5,6 +5,13 @@
 //delete
 //
 export const light = {
+  fonts: {
+    thin: "Xmind_200ExtraLight",
+    regular: "Xmind_400Regular",
+    semibold: "Xmind_600SemiBold",
+    bold: "Xmind_700Bold",
+    black: "Xmind_700Bold"
+  },
   defaultButton: "cadetblue",
   bg: "white",
   panelBg: "#ddd",
@@ -21,14 +28,21 @@ export const light = {
 }
 
 export const dark = {
-  defaultButton: "cadetblue",
-  bg: "black",
+  fonts: {
+    thin: "Xmind_200ExtraLight",
+    regular: "Xmind_400Regular",
+    semibold: "Xmind_600SemiBold",
+    bold: "Xmind_700Bold",
+    black: "Xmind_700Bold"
+  },
+  defaultButton: "#26424d",
+  bg: "#141414",
   panelBg: "#222",
   text: "white",
   detailText: "grey",
-  delete: "maroon",
-  on: "green",
-  off: "darkred",
+  delete: "#a54a66",
+  on: "#1484ac",
+  off: "#1484ac11",
   pending: "goldenrod",
   melodyConf: "purple",
   formConf: "#573bd8",
