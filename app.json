@@ -1,7 +1,9 @@
 {
   "name": "tunetracker",
+  "version": "1.6.2",
   "android": {
-    "package": "com.tunetracker"
+    "package": "com.tunetracker",
+    "versionCode": "16"
   },
   "ios": {
     "bundleIdentifier": "com.tunetracker"

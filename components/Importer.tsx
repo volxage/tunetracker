@@ -451,7 +451,7 @@ function ImporterHeader({
     {
       !importingId && 
       <View>
-        <RowView style={{padding:0, margin:0, gap:0, borderColor: "green", borderWidth: 1}}>
+        <RowView style={{padding:0, margin:0, gap:0}}>
           <Button style={{margin:0,flex:1, padding:0, borderTopRightRadius:0, borderBottomRightRadius:0, backgroundColor: !selectMode ? theme.on : theme.off}} text="Add One Tune" onPress={function(){setSelectMode(false)}}/>
           <Button style={{margin:0, padding:0, flex:1, borderTopLeftRadius:0, borderBottomLeftRadius:0, backgroundColor: selectMode ? theme.on : theme.off}} text="Add Many Tunes" onPress={function(){setSelectMode(true)}}/>
         </RowView>
