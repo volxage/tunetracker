@@ -168,26 +168,26 @@ function TypeField({
     const arr1 = arr.slice(0,4);
     const arr2 = arr.slice(4,8);
     const arr3 = arr.slice(8,12);
-    const colorConfMap = new Map([
-      [0, theme.detailText],
-      [1, theme.off],
-      [2, theme.pending],
-      [3, theme.soloConf],
-      [4, theme.on],
-    ]);
+//  const colorConfMap = new Map([
+//    [0, theme.confidenceScale[0]],
+//    [1, theme.confidenceScale[1]],
+//    [2, theme.confidenceScale[2]],
+//    [3, theme.confidenceScale[3]],
+//    [4, theme.confidenceScale[4]],
+//  ]);
     const items1 = arr1.map((conf, i) => {return(
-      <Button key={i} text={prettyKeyMap.get(i)} style={{backgroundColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
+      <Button key={i} text={prettyKeyMap.get(i)} style={{backgroundColor: theme.confidenceScale[conf], flex: 1}} onPress={() => {
         setKeyEditing(i);
       }}/>
     )});
     const items2 = arr2.map((conf, i) => {return(
-      <Button key={i + 4} text={prettyKeyMap.get(i + 4)} style={{backgroundColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
+      <Button key={i + 4} text={prettyKeyMap.get(i + 4)} style={{backgroundColor: theme.confidenceScale[conf], flex: 1}} onPress={() => {
         //+ 6 to offset the array slice from earlier
         setKeyEditing(i + 4);
       }}/>
     )})
     const items3 = arr3.map((conf, i) => {return(
-      <Button key={i + 8} text={prettyKeyMap.get(i + 8)} style={{backgroundColor: colorConfMap.get(conf), flex: 1}} onPress={() => {
+      <Button key={i + 8} text={prettyKeyMap.get(i + 8)} style={{backgroundColor: theme.confidenceScale[conf], flex: 1}} onPress={() => {
         //+ 6 to offset the array slice from earlier
         setKeyEditing(i + 8);
       }}/>
@@ -213,14 +213,12 @@ function TypeField({
           <Title>KEYS</Title>
           <View style={{flexDirection: "row"}}>
           {
-            Array.from(colorConfMap.entries()).map(([i, color]) => 
-              <View style={{flex: 1}}>
-                <Button key={i} text={prettyKeyMap.get(keyEditing)} style={{backgroundColor: color, flex:1}} onPress={() => {
-                  //Replace array with new array where currently editing key is replaced by the selected confidence
-                  handleSetCurrentItem(attrKey, arr.map((val, arrIndex) => arrIndex === keyEditing ? i : val));
-                  setKeyEditing(-1);
-                }}/>
-              </View>
+            Array.from([0,1,2,3,4]).map((i) => 
+            <Button key={i} text={prettyKeyMap.get(keyEditing)} style={{backgroundColor: theme.confidenceScale[i], flex:1}} onPress={() => {
+              //Replace array with new array where currently editing key is replaced by the selected confidence
+              handleSetCurrentItem(attrKey, arr.map((val, arrIndex) => arrIndex === keyEditing ? i : val));
+              setKeyEditing(-1);
+            }}/>
             )
           }
           </View>

@@ -276,7 +276,12 @@ function InnerNavContainer({setTheme}:{setTheme: Function}){
     try{
       AsyncStorage.getItem("theme").then(thm => {
         if(thm !== null){
-          setTheme(JSON.parse(thm));
+          const res = JSON.parse(thm);
+          if(!res.name || !res.data){
+            setTheme(dark);
+          }else{
+            setTheme(res.data);
+          }
         }else{
           setTheme(dark);
         }
@@ -290,14 +295,14 @@ function InnerNavContainer({setTheme}:{setTheme: Function}){
   function toggleTheme(){
     if(theme === dark){
       try {
-        AsyncStorage.setItem('theme', JSON.stringify(light));
+        AsyncStorage.setItem('theme', JSON.stringify({name: "light", data: light}));
       } catch (e) {
         console.error("Error saving theme");
       }
       setTheme(light);
     }else{
       try {
-        AsyncStorage.setItem('theme', JSON.stringify(dark));
+        AsyncStorage.setItem('theme', JSON.stringify({name: "dark", data: dark}));
       } catch (e) {
         console.error("Error saving theme");
       }

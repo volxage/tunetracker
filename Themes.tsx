@@ -12,6 +12,13 @@ export const light = {
     bold: "Xmind_700Bold",
     black: "Xmind_700Bold"
   },
+  confidenceScale: [
+    "#BC1F26",
+    "#EF4723",
+    "#F68E1F",
+    "#7EBB42",
+    "#0F9246"
+  ],
   defaultButton: "cadetblue",
   bg: "white",
   panelBg: "#ddd",
@@ -35,6 +42,13 @@ export const dark = {
     bold: "Xmind_700Bold",
     black: "Xmind_700Bold"
   },
+  confidenceScale: [
+    "#BC1F26",
+    "#EF4723",
+    "#F68E1F",
+    "#7EBB42",
+    "#0F9246"
+  ],
   defaultButton: "#26424d",
   bg: "#141414",
   panelBg: "#222",
